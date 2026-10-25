@@ -1,4 +1,6 @@
-requests==2.31.0
+requests==2.33.1
 pyotp==2.3.0
-python-dotenv==0.15.0
-cryptography==41.0.3
+python-dotenv==1.2.2
+cryptography==50.0.0
+requests-cache>=1.0.0
+tqdm>=4.60.0
