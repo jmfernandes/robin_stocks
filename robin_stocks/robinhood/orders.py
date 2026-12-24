@@ -898,7 +898,8 @@ def order_option_credit_spread(price, symbol, quantity, spread, timeInForce='gtc
         - strike: The strike price of the option.\n
         - optionType: This should be 'call' or 'put'.\n
         - effect: This should be 'open' or 'close'.\n
-        - action: This should be 'buy' or 'sell'.
+        - action: This should be 'buy' or 'sell'.\n
+        - ratio_quantity: The number of contracts of this leg per spread. Required. Use 1 for a vertical spread.
     :type spread: dict
     :param timeInForce: Changes how long the order will be in effect for. \
      'gtc' = good until cancelled. \
@@ -912,7 +913,8 @@ def order_option_credit_spread(price, symbol, quantity, spread, timeInForce='gtc
     such as the order id, the state of order (queued, confired, filled, failed, canceled, etc.), \
     the price, and the quantity.
     """
-    return(order_option_spread("credit", price, symbol, quantity, spread, timeInForce, account_number, jsonify))
+    return(order_option_spread("credit", price, symbol, quantity, spread,
+                               account_number=account_number, timeInForce=timeInForce, jsonify=jsonify))
 
 
 @login_required
@@ -930,7 +932,8 @@ def order_option_debit_spread(price, symbol, quantity, spread, timeInForce='gtc'
         - strike: The strike price of the option.\n
         - optionType: This should be 'call' or 'put'.\n
         - effect: This should be 'open' or 'close'.\n
-        - action: This should be 'buy' or 'sell'.
+        - action: This should be 'buy' or 'sell'.\n
+        - ratio_quantity: The number of contracts of this leg per spread. Required. Use 1 for a vertical spread.
     :type spread: dict
     :param timeInForce: Changes how long the order will be in effect for.
      'gtc' = good until cancelled. \
@@ -944,7 +947,8 @@ def order_option_debit_spread(price, symbol, quantity, spread, timeInForce='gtc'
     such as the order id, the state of order (queued, confired, filled, failed, canceled, etc.), \
     the price, and the quantity.
     """
-    return(order_option_spread("debit", price, symbol, quantity, spread, timeInForce, account_number, jsonify))
+    return(order_option_spread("debit", price, symbol, quantity, spread,
+                               account_number=account_number, timeInForce=timeInForce, jsonify=jsonify))
 
 
 @login_required
@@ -964,7 +968,8 @@ def order_option_spread(direction, price, symbol, quantity, spread, account_numb
         - strike: The strike price of the option.\n
         - optionType: This should be 'call' or 'put'.\n
         - effect: This should be 'open' or 'close'.\n
-        - action: This should be 'buy' or 'sell'.
+        - action: This should be 'buy' or 'sell'.\n
+        - ratio_quantity: The number of contracts of this leg per spread. Required. Use 1 for a vertical spread.
     :type spread: dict
     :param account_number: the robinhood account number.
     :type account_number: Optional[str]
