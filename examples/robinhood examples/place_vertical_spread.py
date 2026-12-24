@@ -20,13 +20,15 @@ leg1 = {"expirationDate":"2019-12-20",
         "strike":"2.00",
         "optionType":"call",
         "effect":"open",
-        "action":"buy"}
+        "action":"buy",
+        "ratio_quantity":1}
 
 leg2 = {"expirationDate":"2019-12-20",
         "strike":"4.00",
         "optionType":"call",
         "effect":"open",
-        "action":"sell"}
+        "action":"sell",
+        "ratio_quantity":1}
 
 spread = [leg1,leg2]
 #!!!
